@@ -1,0 +1,59 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+}
+
+@property --rotate{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+main #box{
+    /* height: 300px; */
+    width: 300px;
+    color: whitesmoke;
+    /* background-color: red; */
+    padding: 15px 20px;
+    border: 0px solid rgba(255, 255, 255, 0);
+    font-family: work sans;
+    transition: all linear 0.2s;
+    background: linear-gradient(black) padding-box,
+    conic-gradient(from var(--rotate), black, rgb(221, 36, 73), black) border-box;
+    border-radius: 15px;
+    
+}
+
+#box img{
+    /* height: 100%; */
+    width: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+#box:hover{
+    box-shadow: 0 0 50px  rgb(221, 36, 73);
+    color: rgb(221, 36, 73);
+    scale: 1.05;
+    animation: brdAnimate 5s infinite;
+    animation-timing-function: linear;
+    border-width: 5px;
+}
+
+@keyframes brdAnimate {
+    from{
+        --rotate:0deg;
+    }
+    to{
+        --rotate:360deg;
+    }
+}
