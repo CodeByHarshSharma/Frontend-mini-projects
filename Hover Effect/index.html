@@ -5,6 +5,63 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Navbar Text Swap Hover</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: white; /* dark background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      position: relative;
+      font-size: 20px;
+      font-weight: 600;
+      text-decoration: none;
+      overflow: hidden;
+      display: inline-block;
+      height: 40px; /* lock height so it doesn't jump */
+    }
+
+    nav a span {
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    /* normal text (before hover) */
+    nav a span:first-child {
+      color: black;
+      transform: translateY(10%);
+    }
+
+    /* animated text (after hover) */
+    nav a span:last-child {
+      color: white; /* dark bg */
+      background: black; /* highlight bg */
+      padding: 6px 10px;
+      border-radius: 24px;
+      transform: translateY(100%); /* hidden below */
+      left: -100px;
+    }
+
+    /* hover state */
+    nav a:hover span:first-child {
+      transform: translateY(-100%); /* move away */
+    }
+
+    nav a:hover span:last-child {
+      transform: translateY(-65%); /* slide into place */
+      
+    }
+  </style>
 </head>
 <body>
   <nav>
